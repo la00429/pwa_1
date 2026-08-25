@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Laboratorio de Práctica - Chrome DevTools</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            padding: 2rem;
+            background:
+                #f8fafc;
+            color: #1e293b;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            max-width: 500px;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .box-model-demo {
+            margin: 15px 0;
+            padding: 12px;
+            border: 2px dashed #94a3b8;
+            background: #e2e8f0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .boton-secreto {
+            padding: 10px;
+            background-color: gold;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Taller de Exploración de Chrome DevTools</h1>
+
+    <div class="card" id="card-usuario">
+        <h2 id="titulo-perfil">Perfil de Desarrollador</h2>
+        <p id="bio-texto">Explora el DOM y experimenta con estilos en tiempo
+            real.</p>
+        <div class="box-model-demo" id="caja-medidas">Caja de Medidas (Box
+            Model)</div>
+        <button class="btn" id="btn-saludar">Ejecutar Saludo</button>
+        <button class="btn" id="btn-fetch" style="background:#059669;">Cargar
+            API</button>
+        <button id="btnMagico" class="boton-secreto oculto">¡Me
+            encontraste!</button>
+
+    </div>
+
+    <div id="resultado-api" class="card hidden">
+        <h3>Datos recibidos de la API:</h3>
+        <pre id="api-output" style="background:#1e293b; color:#38bdf8; 
+padding:10px; border-radius:4px;"></pre>
+    </div>
+
+    <script>
+        // Configuración para ejercicios de Console, Sources y Application 
+        sessionStorage.setItem('taller_token', 'DEVTOOLS-LAB-12345');
+
+        document.getElementById('btn-saludar').addEventListener('click', () => {
+            let usuario = {
+                nombre: 'Alex', rol: 'Frontend Dev', nivel:
+                    'Intermedio'
+            };
+            console.log('Botón clickeado');
+            console.table(usuario);
+            calcularPuntaje(10, 25);
+        });
+
+        function calcularPuntaje(a, b) {
+            let multiplicador = 2;
+            let total = (a + b) * multiplicador;
+            alert(`Puntaje calculado: ${total}`);
+            return total;
+        }
+        document.getElementById('btn-fetch').addEventListener('click', async ()=> {
+            const output = document.getElementById('resultado-api');
+            const text = document.getElementById('api-output');
+            output.classList.remove('hidden');
+            text.textContent = 'Solicitando datos...';
+            try {
+                const res = await
+                    fetch('https://jsonplaceholder.typicode.com/todos/1');
+                const data = await res.json();
+                text.textContent = JSON.stringify(data, null, 2);
+                localStorage.setItem('ultimo_post', JSON.stringify(data));
+            } catch (err) {
+                text.textContent = 'Error en la petición';
+            }
+        }); 
+    </script>
+</body>
+
+</html>
